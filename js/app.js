@@ -1,6 +1,13 @@
 (function () {
   "use strict";
 
+  /* ---------- Bitrix24 Sites: drop stray text left by stripped comments ---------- */
+  document.querySelectorAll(".pult-site").forEach(function (root) {
+    Array.prototype.slice.call(root.childNodes).forEach(function (node) {
+      if (node.nodeType === 3 && node.textContent.trim() !== "") node.remove();
+    });
+  });
+
   /* ---------- Live clock ---------- */
   function updateClocks() {
     var now = new Date();
