@@ -4677,11 +4677,11 @@ body.cookie-open .mobile-cta { display: none; }
 }
 .connect-step { min-height: 0; }
 /* Embed fixes for Bitrix24 Sites */
-.hero h1 { color: var(--white); }
-.hero-form__title { color: var(--white); }
+.hero h1 { color: #fff !important; }
+.hero-form__title { color: #fff !important; }
 .hero-form__sub { color: var(--text-on-dark-2); }
-.header-inner, .nav { flex-wrap: nowrap; }
-.nav a, .nav-toggle { white-space: nowrap; }
+.header-inner, .nav { flex-wrap: nowrap !important; }
+.nav a, .nav-toggle { white-space: nowrap !important; }
 @media (max-width: 1500px) {
   .nav { gap: 12px; }
   .header-phone { display: none; }
