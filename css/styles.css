@@ -4722,6 +4722,7 @@ body.cookie-open .mobile-cta { display: none; }
     align-items: center;
     gap: 16px;
     width: 100%;
+    height: auto;
     max-height: none;
     overflow-x: auto;
     padding: 0 0 2px;
