@@ -4712,13 +4712,14 @@ body.cookie-open .mobile-cta { display: none; }
 }
 
 @media (max-width: 900px) {
-  .pult-site--nojs .header-inner { flex-wrap: wrap; row-gap: 4px; padding-bottom: 10px; }
+  .pult-site--nojs .header-inner { flex-wrap: wrap !important; row-gap: 4px; padding-bottom: 10px; }
   .pult-site--nojs .burger { display: none !important; }
   .pult-site--nojs .nav {
     position: static;
     display: flex;
     flex-direction: row;
-    flex-wrap: nowrap;
+    flex-wrap: nowrap !important;
+    align-items: center;
     gap: 16px;
     width: 100%;
     max-height: none;
