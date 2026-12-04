@@ -4680,7 +4680,13 @@ body.cookie-open .mobile-cta { display: none; }
 .hero h1 { color: #fff !important; }
 .hero-form__title { color: #fff !important; }
 /* Bitrix sets its own heading colour; keep light headings on dark blocks */
-.trust h2, .cta h2, .offer h2, .why-card--dark h3 { color: inherit !important; }
+.page-hero h1, .page-hero h3,
+.trust h2, .trust h3,
+.offer h2, .offer h3,
+.cta h2,
+.why-card--dark h3,
+.panic h2, .panic h3,
+.tariff--featured h3 { color: inherit !important; }
 .hero-form__sub { color: var(--text-on-dark-2); }
 .header-inner, .nav { flex-wrap: nowrap !important; }
 .nav a, .nav-toggle { white-space: nowrap !important; }
