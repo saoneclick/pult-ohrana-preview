@@ -4707,6 +4707,10 @@ body.cookie-open .mobile-cta { display: none; }
 .header-inner, .nav { flex-wrap: nowrap !important; }
 .nav a, .nav-toggle { white-space: nowrap !important; }
 
+.lead-open {
+  cursor: pointer;
+}
+
 /* ---------- Navigation without JS (Сайты24) ---------- */
 .nav-toggle-input {
   position: absolute;
