@@ -183,7 +183,7 @@
   }
 
   /* ---------- Metrica (stub, included after cookie consent) ---------- */
-  var METRIKA_ID = ""; // TODO: вставить номер счётчика Яндекс.Метрики
+  var METRIKA_ID = window.PULT_METRIKA_ID || ""; // номер счётчика задаётся в настройках сайта
 
   function metricaGoal(goal) {
     if (window.ym && METRIKA_ID) {
@@ -194,8 +194,52 @@
   function initMetrica() {
     if (!METRIKA_ID || window.__ymLoaded) return;
     window.__ymLoaded = true;
-    // TODO: вставить код счётчика Яндекс.Метрики с METRIKA_ID.
-    // Счётчик должен загружаться только после согласия в cookie-плашке.
+    // Счётчик подключает сам Битрикс24 (настройки сайта → Аналитика → Яндекс.Метрика).
+  }
+
+  /* ---------- Lead delivery ---------- */
+  var LEAD_ENDPOINT = window.PULT_LEAD_ENDPOINT || "";
+
+  function leadPayload(form) {
+    var params = new URLSearchParams(window.location.search);
+    var name = form.querySelector('[name="name"]');
+    var phone = form.querySelector('[name="phone"]');
+    var object = form.querySelector('[name="object"]');
+    var comments = [];
+    comments.push("Страница: " + window.location.href);
+    var formName = form.getAttribute("data-form-name") || "form";
+    comments.push("Форма: " + formName);
+    if (object && object.value) comments.push("Объект: " + object.value);
+    utmKeys.forEach(function (key) {
+      var value = params.get(key);
+      if (value) comments.push(key + ": " + value);
+    });
+    if (document.referrer) comments.push("Источник: " + document.referrer);
+
+    return {
+      TITLE: "Заявка с сайта" + (object && object.value ? " — " + object.value : ""),
+      NAME: name ? name.value.trim() : "",
+      PHONE: [{ VALUE: phone ? phone.value.trim() : "", VALUE_TYPE: "WORK" }],
+      COMMENTS: comments.join("\n"),
+      SOURCE_ID: "WEB"
+    };
+  }
+
+  function sendLead(form) {
+    if (!LEAD_ENDPOINT) return Promise.resolve(null);
+    var url = LEAD_ENDPOINT.replace(/\/+$/, "") + "/crm.lead.add.json";
+    return fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ fields: leadPayload(form), params: { REGISTER_SONET_EVENT: "Y" } })
+    })
+      .then(function (response) { return response.json(); })
+      .then(function (data) {
+        if (!data || data.error) {
+          throw new Error((data && data.error_description) || "Не удалось отправить заявку.");
+        }
+        return data;
+      });
   }
 
   /* ---------- Hide mobile CTA while hero form is visible ---------- */
@@ -276,12 +320,32 @@
       }
 
       clearError();
-      form.style.display = "none";
-      if (success) {
-        success.classList.add("is-visible");
-        success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+
+      var submit = form.querySelector('button[type="submit"]');
+      var submitLabel = submit ? submit.textContent : "";
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = "Отправляем…";
       }
-      metricaGoal("lead_form");
+
+      sendLead(form)
+        .then(function () {
+          form.style.display = "none";
+          if (success) {
+            success.classList.add("is-visible");
+            success.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          metricaGoal("lead_form");
+        })
+        .catch(function (error) {
+          showError(error.message || "Не удалось отправить заявку. Позвоните нам.");
+        })
+        .then(function () {
+          if (submit) {
+            submit.disabled = false;
+            submit.textContent = submitLabel;
+          }
+        });
     });
   }
 
