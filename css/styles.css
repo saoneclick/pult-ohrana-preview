@@ -4711,6 +4711,57 @@ body.cookie-open .mobile-cta { display: none; }
   cursor: pointer;
 }
 
+/* витрина формы в герое: поля-заглушки, вся карточка открывает CRM-форму */
+.hero-form__form {
+  display: grid;
+  gap: 10px;
+  margin-top: 14px;
+  cursor: pointer;
+}
+
+.field--mock {
+  display: grid;
+  gap: 5px;
+}
+
+.field__caption {
+  color: var(--text-on-dark-2);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.field__box {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line-dark-strong);
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+
+.hero-form__form .form-note {
+  margin-top: 2px;
+  color: var(--text-on-dark-2);
+}
+
+/* крестик модалки — в углу карточки формы */
+body:has(#lead-toggle:checked) .lead-modal-close {
+  top: 52px;
+  right: max(18px, calc(50% - 268px));
+}
+
+@media (max-width: 640px) {
+  body:has(#lead-toggle:checked) .lead-modal-close {
+    top: 12px;
+    right: 12px;
+  }
+}
+
 /* ---------- Navigation without JS (Сайты24) ---------- */
 .nav-toggle-input {
   position: absolute;
